@@ -361,10 +361,10 @@ class BTDXArchive(BaseArchive):
             filepath_content = self.content[
                 (self.container.header.names_offset + filename_offset) :
             ]
-            filepath = PascalString(VarInt, "utf8").parse(filepath_content)
+            filepath = PascalString(Int16ul, "utf8").parse(filepath_content)
             # filename offset increased by length of parsed string accounting for
             # prefix and suffix bytes
-            filename_offset += len(filepath) + 2
+            filename_offset += 2 + len(filepath)
 
             file_data = self.content[
                 file_container.offset : (
@@ -374,7 +374,7 @@ class BTDXArchive(BaseArchive):
             if file_container.packed_size > 0:
                 file_data = Compressed(GreedyBytes, "zlib").parse(file_data)
 
-            yield ArchiveFile(filepath=PureWindowsPath(filepath[1:]), data=file_data)
+            yield ArchiveFile(filepath=PureWindowsPath(filepath), data=file_data)
 
     def _iter_dx10_files(self) -> Generator[ArchiveFile, None, None]:
         """Iterates over the parsed data for DX10 archives and yields instances of
