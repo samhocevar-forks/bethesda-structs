@@ -361,7 +361,7 @@ class BTDXArchive(BaseArchive):
             filepath_content = self.content[
                 (self.container.header.names_offset + filename_offset) :
             ]
-            filepath = PascalString(VarInt, "utf8").parse(filepath_content)
+            filepath = PascalString(Int16ul, "utf8").parse(filepath_content)
             # filename offset increased by length of parsed string accounting for
             # prefix and suffix bytes
             filename_offset += len(filepath) + 2
